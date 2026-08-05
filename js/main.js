@@ -31,9 +31,11 @@ document.querySelectorAll('.accordion-item').forEach((item) => {
 });
 
 const contactForm = document.getElementById('contact-form');
-const formNote = document.getElementById('form-note');
 
-contactForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  formNote.textContent = "This form isn't connected to an inbox yet — see README for how to hook it up. For now, please call or email directly.";
-});
+if (contactForm) {
+  const formNote = document.getElementById('form-note');
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    formNote.textContent = "This form isn't connected to an inbox yet — see README for how to hook it up. For now, please call or email directly.";
+  });
+}
