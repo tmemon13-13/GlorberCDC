@@ -1,6 +1,6 @@
 # Gloryber Child Development Center
 
-A static, no-build-step website (plain HTML/CSS/JS) for Gloryber Child Development Center — a multi-page site: Home, Programs, Our Approach, Facility, Families Say, FAQ, and Contact.
+A static, no-build-step website (plain HTML/CSS/JS) for Gloryber Child Development Center — a fully bilingual multi-page site: Home, Programs, Our Approach, Facility, Families Say, FAQ, and Contact, each with an English and Spanish version.
 
 ## Running locally
 
@@ -30,22 +30,27 @@ The only thing still missing is the **phone number** — everything else from th
 ## Structure
 
 ```
-index.html          Home — hero, welcome, quick links to every other page, enrollment CTA
+index.html          Home (English) — hero, welcome, quick links, enrollment CTA
 programs.html        Age-based classrooms + a day in the life
-approach.html        Teaching philosophy / pillars
+approach.html        Teaching philosophy / pillars, incl. "Bilingual by Design"
 facility.html        Campus features + photo gallery
 testimonials.html    Parent quotes
 faq.html             Frequently asked questions (accordion)
 contact.html         Contact info + tour request form
+es/                   Spanish version of all 7 pages above, same filenames
 css/style.css         Styling (colors/fonts as CSS variables at the top)
 js/main.js            Mobile nav, FAQ accordion, form handling — shared by every page
 images/               Logo (used as both header logo and favicon)
 ```
 
-Every page shares the same header/nav/footer markup (there's no templating system, so it's duplicated per file) — if you edit the nav, footer, or logo, make the same edit across all 7 HTML files.
+Every page shares the same header/nav/footer markup (there's no templating system, so it's duplicated per file) — if you edit the nav, footer, or logo, make the same edit across all 14 HTML files (7 English + 7 Spanish). Each page's header includes a language-switcher link (`.lang-link`) to its counterpart in the other language.
+
+**Spanish content note:** the `es/` pages were translated by Claude, not a native speaker. Per this project's own marketing-dashboard guidance ("machine-translated Spanish — get a native speaker to review"), have a fluent Spanish speaker proofread `es/*.html` before publishing.
 
 ## Brand
 
-Colors and fonts live as CSS custom properties at the top of `css/style.css` (`:root`) — change them there to restyle the whole site at once. Currently: coral `#FF8A5B`, teal `#2DD4BF`, yellow `#FFD166`, on a warm cream background, with Baloo 2 for headings and Inter for body text.
+Colors and fonts live as CSS custom properties at the top of `css/style.css` (`:root`) — change them there to restyle the whole site at once. Currently: pastel green `#8FCB9B` / `#4F9D6E`, dusty blue `#6E9FC7` / `#3D6D96`, and deep navy `#1E3A5F`, on a cool-neutral background, with Baloo 2 for headings and Inter for body text. (Orange/coral is intentionally avoided — that's reserved for the sister Gloryber Spanish Academy site.)
+
+Decorative background shapes (`.decor-shape`) are hand-drawn inline SVGs — an owl silhouette and a leaf sprig, echoing the real Gloryber mascot — with a slow CSS `floaty` animation. They respect `prefers-reduced-motion`.
 
 Licensed and operated in accordance with the Virginia Department of Education Standards for Licensed Child Day Centers (8VAC20-780) — this is stated in every page's footer.
